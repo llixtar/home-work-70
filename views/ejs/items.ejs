@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Товари з MongoDB</h1>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/login">Логін</a>
+        <a href="/register">Реєстрація</a>
+        <a href="/protected">/protected</a>
+        <a href="/items">Товари</a>
+      </nav>
+    </header>
+
+    <main class="card stack">
+
+      <a href="/items/new">Додати товар</a>
+      <% if (!items || items.length === 0) { %>
+        <p class="muted">Поки що немає жодного товару.</p>
+      <% } else { %>
+        <ul class="stack">
+          <% items.forEach(i => { %>
+            <li class="card" id="item-<%= i._id %>">
+              <div class="item-view">
+                <strong><%= i.title || '—' %></strong><br />
+
+                <% if (i.category !== undefined) { %>
+                  <span class="muted">Категорія:</span> <%= i.category %><br />
+                <% } %>
+
+                <% if (i.price !== undefined) { %>
+                  <span class="muted">Ціна:</span> <%= i.price %> грн.<br /> 
+                <% } %>
+
+                <% if (i.createdAt) { %>
+                  <span class="muted"><%= new Date(i.createdAt).toLocaleString('uk-UA') %></span><br />
+                <% } %>
+
+                <% if (i._id) { %>
+                  <span class="muted">ID:</span> <code><%= i._id %></code><br />
+                  <button class="edit-btn" data-id="<%= i._id %>">Редагувати</button>
+                  <button class="delete-btn" data-id="<%= i._id %>">Видалити</button>
+                <% } %>
+              </div>
+
+              <form class="edit-form" id="form-<%= i._id %>" style="display:none;">
+                <label>
+                  Назва:
+                  <input type="text" name="title" value="<%= i.title %>" required>
+                </label>
+                <label>
+                  Ціна:
+                  <input type="number" name="price" value="<%= i.price %>" step="0.01" required>
+                </label>
+                <label>
+                  Категорія:
+                  <input type="text" name="category" value="<%= i.category %>" required>
+                </label>
+                <button type="submit">Зберегти</button>
+                <button type="button" class="cancel-btn">Скасувати</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+
+    <footer>© Home Work 70.</footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        if (!confirm('Ви дійсно хочете видалити цей товар?')) return;
+
+        try {
+          const res = await fetch(`/items/${id}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.deletedCount === 1) {
+            document.getElementById(`item-${id}`).remove();
+          } else {
+            alert('Не вдалося видалити товар');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Помилка при видаленні');
+        }
+      });
+    });
+
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        document.getElementById(`form-${id}`).style.display = 'block';
+      });
+    });
+
+    document.querySelectorAll('.cancel-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const form = e.target.closest('.edit-form');
+        form.style.display = 'none';
+      });
+    });
+
+    document.querySelectorAll('.edit-form').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = form.id.replace('form-', '');
+        const formData = new FormData(form);
+        const body = {
+          title: formData.get('title'),
+          price: Number(formData.get('price')),
+          category: formData.get('category')
+        };
+
+        try {
+          const res = await fetch(`/items/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const data = await res.json();
+          if (data.modifiedCount === 1) {
+            location.reload(); 
+          } else {
+            alert('Не вдалося оновити товар');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Помилка при оновленні');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

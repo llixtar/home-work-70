@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Реєстрація</h1>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/login">Логін</a>
+        <a href="/protected">/protected</a>
+      </nav>
+    </header>
+
+    <main class="card center">
+      <form method="post" action="/auth/register">
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          Імʼя
+          <input type="text" name="username" placeholder="ваше ім'я">
+        </label>
+        <label>
+          Пароль
+          <input type="password" name="password" placeholder="ваш пароль" required>
+        </label>
+        <button type="submit">Створити акаунт</button>
+      </form>
+      <p class="muted">Вже маєш акаунт? <a href="/login">Увійди</a>.</p>
+    </main>
+
+    <footer>© Home Work 70.</footer>
+  </div>
+</body>
+</html>

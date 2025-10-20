@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Додати товар</h1>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/items">Товари</a>
+      </nav>
+    </header>
+
+    <main class="card center">
+      <form method="post" action="/items/create">
+        <label>
+          Назва (title)
+          <input type="text" name="title" placeholder="Напр. Кава" required>
+        </label>
+        <label>
+          Ціна (price)
+          <input type="number" step="0.01" name="price" placeholder="149">
+        </label>
+        <label>
+          Категорія (category)
+          <input type="text" name="category" placeholder="напій">
+        </label>
+        <button type="submit">Додати</button>
+      </form>
+    </main>
+
+    <footer>© Home Work 70.</footer>
+  </div>
+</body>
+</html>

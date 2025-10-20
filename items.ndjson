@@ -1,0 +1,5 @@
+{"_id":"68d98417d4463df53d662777","title":"Tea","price":87,"category":"drink","createdAt":"2025-09-28T18:53:11.847Z","updatedAt":"2025-09-28T18:53:11.847Z","__v":0}
+{"_id":"68e26708a8c8e498066022cc","title":"Croissant","price":59,"category":"sweet food","__v":0}
+{"_id":"68e278156bd1c206cd436fe5","title":"Coffee","price":17,"category":"drink","__v":0}
+{"_id":"68e278a76bd1c206cd436feb","title":"Cookies","price":58,"category":"sweet food","__v":0}
+{"_id":"68e27ca76bd1c206cd436ffc","title":"Juice","price":25,"category":"drink","__v":0}

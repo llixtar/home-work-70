@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        ДЗ 70.1. Інтеграція Mongoose для повнофункціонального фулстек проекту</h1>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/login">Логін</a>
+        <a href="/register">Реєстрація</a>
+        <a href="/items">Товари</a>
+        <a href="/protected">/protected</a>
+      </nav>
+    </header>
+
+    <main class="card stack">
+
+      <h2>Для перегляду вмісту MongoDB перейдіть на сторінку <a href="/items">Товари</a> </h2>
+      <p>Це стартова сторінка. Для перевірки авторизації пройди кроки:</p>
+      <ol class="stack">
+        <li>Створи акаунт на сторінці <a href="/register">Реєстрація</a>.</li>
+        <li>Увійди на сторінці <a href="/login">Логін</a>.</li>
+        <li>Перейди до захищеного маршруту <a href="/protected">/protected</a>.</li>
+      </ol>
+      <p class="muted">Користувачі та товари зберігаються в MongoDB через Mongoose.</p>
+    </main>
+
+    <footer>© Home Work 70.</footer>
+  </div>
+</body>
+
+</html>
